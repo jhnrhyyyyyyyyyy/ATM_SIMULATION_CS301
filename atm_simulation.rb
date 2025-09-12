@@ -11,7 +11,7 @@ class DDQR_ATM
 
   def deposit(amount)
     if amount <= 0
-      puts "Deposit amount must be greater than 0."
+      puts "\nAmount must be greater than 0."
       return
     end
 
@@ -22,12 +22,12 @@ class DDQR_ATM
 
   def withdraw(amount)
     if amount < MIN_WITHDRAWAL_AMOUNT
-      puts "Minimum withdrawal amount is #{MIN_WITHDRAWAL_AMOUNT}."
+      puts "\nMinimum withdrawal amount is #{MIN_WITHDRAWAL_AMOUNT}."
       return
     end
 
     if amount > @balance
-      puts "Insufficient funds! Your balance is #{@balance}."
+      puts "\nInsufficient funds! Your balance is #{@balance}."
       return
     end
 
@@ -41,47 +41,49 @@ class DDQR_ATM
   end
 
   def view_passbook
-    puts "\n--- Passbook Transactions ---"
+    puts "\n---------- Passbook Transactions ----------"
     if @transactions.empty?
-      puts "No transactions yet."
+      puts "\nNo transactions yet."
     else
       @transactions.each_with_index do |tx, index|
         puts "#{index + 1}. [#{tx[:timestamp]}] #{tx[:type]}: #{tx[:amount]} | Balance after: #{tx[:balance]}"
       end
     end
-    puts "------------------------------\n"
+    puts "-------------------------------------------\n"
   end
 
   def run
     loop do
-      puts "DDQR ATM Menu:"
+      puts "\n**********************************"
+      puts "-------- DDQR ATM Menu --------"
       puts "1: Show balance"
       puts "2: Deposit money"
       puts "3: Withdraw money"
       puts "4: View passbook"
       puts "5: Exit"
-      print "Select an option: "
-
+      print "Select an option from 1 to 5: "
       choice = gets.chomp
+      puts "**********************************"
+
 
       case choice
       when "1"
         show_balance
       when "2"
-        print "Enter deposit amount: "
+        print "\nEnter deposit amount: "
         amount = gets.chomp.to_i
         deposit(amount)
       when "3"
-        print "Enter withdrawal amount: "
+        print "\nEnter withdrawal amount: "
         amount = gets.chomp.to_i
         withdraw(amount)
       when "4"
         view_passbook
       when "5"
-        puts "Thank you for using the ATM. Goodbye!"
+        puts "\nThank you for using the ATM. Goodbye!"
         break
       else
-        puts "Invalid option. Please select 1 to 5."
+        puts "\nInvalid option. Please select 1 to 5."
       end
     end
   end
@@ -106,6 +108,5 @@ class DDQR_ATM
   end
 end
 
-# Create and run the ATM simulation
 atm = DDQR_ATM.new
 atm.run
